@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chargr - Vendor Portal &amp; Dashboard (Mobile, Laptop &amp; Portable Device Charging)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Quicksand:wght@600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="vendor-portal-page">
+
+<!-- Live Animated Ambient Electric Background with HTML5 Canvas -->
+<div class="live-bg-container" aria-hidden="true">
+    <canvas id="electricAtmosphereCanvas"></canvas>
+    <div class="live-bg-mesh"></div>
+    <div class="live-blob blob-cyan"></div>
+    <div class="live-blob blob-lime"></div>
+    <div class="live-blob blob-blue"></div>
+    <div class="live-blob blob-lime-sub"></div>
+</div>
+
+<header>
+    <a href="vendor-portal.html" class="logo" title="chargr vendor">
+        <!-- Official Chargr Logo matching exact 3D plug and typography -->
+        <img src="chargr-logo.svg" alt="chargr" class="chargr-logo-img" onerror="this.style.display='none'; document.getElementById('chargrVendorInlineLogo').style.display='inline-flex';">
+        <div class="chargr-logo-badge" id="chargrVendorInlineLogo" style="display: none;">
+            <svg class="chargr-logo-svg" viewBox="0 0 260 74" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="chargr logo">
+                <rect width="260" height="74" rx="14" fill="#00d068" />
+                <g class="charger-plug">
+                    <line x1="32" y1="23" x2="28" y2="10" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/>
+                    <line x1="45" y1="18" x2="41" y2="5" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/>
+                    <path d="M 19 30 L 38 19 L 62 29 L 43 40 Z" fill="#f8fafc"/>
+                    <path d="M 19 30 L 43 40 L 43 64 L 19 54 Z" fill="#d9e2ec"/>
+                    <path d="M 43 40 L 62 29 L 62 53 L 43 64 Z" fill="#ffffff"/>
+                    <polygon points="54,34.5 48.5,46.5 53,46.5 49.5,58 58,44.5 53.5,44.5" fill="#00d068"/>
+                </g>
+                <text x="76" y="53" fill="#ffffff" font-family="'Fredoka', 'Quicksand', -apple-system, sans-serif" font-weight="700" font-size="47" letter-spacing="-1.2">chargr</text>
+            </svg>
+        </div>
+        <span class="vendor-tag">vendor</span>
+    </a>
+
+    <div class="top-right">
+        <!-- SQLite DB Status Pill -->
+        <div class="db-status-pill" id="dbStatusPill" onclick="showDbInfoAlert()" title="Checking SQLite Database..." style="cursor: pointer;">
+            <span class="db-dot local" id="dbStatusDot"></span>
+            <span id="dbStatusText">Checking DB...</span>
+        </div>
+
+        <!-- Switcher to Customer Charging View (Work 1) -->
+        <a href="index.html" class="portal-switch-btn" title="Go to Customer Charging Session View">
+            <span class="btn-icon">⚡</span>
+            <span>Customer Screen ➔</span>
+        </a>
+
+        <!-- Vendor Profile (Dynamically shown when signed in) -->
+        <div class="user-profile" id="vendorNavProfile" style="display: none;">
+            <div class="profile-avatar" style="background: #eff6ff; color: #2563eb; border-color: #bfdbfe;">GC</div>
+            <div class="profile-details">
+                <span class="profile-name" id="vendorProfileName">Green Café Admin</span>
+                <span class="profile-sub">Station Manager</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ======================================================================
+         SCREEN 1: VENDOR LOGIN SCREEN (Work 2 Login Page)
+         ====================================================================== -->
+    <div id="vendorLoginView" class="vendor-login-container">
+        <div class="vendor-login-card interactive-card">
+            <div class="vendor-login-header">
+                <div class="vendor-hub-badge">
+                    <span>🏢</span> VENDOR PORTAL
+                </div>
+                <h2>Sign in to Chargr</h2>
+                <p>Manage your mobile &amp; laptop charging stations, carryable power units, review feedback, and view customer satisfaction analytics.</p>
+            </div>
+
+            <form id="vendorLoginForm" onsubmit="handleVendorLogin(event)">
+                <div class="form-group">
+                    <label for="vendorEmail">Vendor Email or Station ID</label>
+                    <input
+                        type="text"
+                        id="vendorEmail"
+                        class="form-input"
+                        placeholder="e.g. vendor@greencafe.com or GC-STA2"
+                        value="vendor@greencafe.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="vendorPassword">Password</label>
+                    <input
+                        type="password"
+                        id="vendorPassword"
+                        class="form-input"
+                        placeholder="Enter your password"
+                        value="password123"
+                        required
+                    >
+                </div>
+
+                <div class="login-options-row">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberVendor" checked>
+                        <span>Remember this device</span>
+                    </label>
+                    <a href="javascript:void(0)" onclick="alert('For this demonstration, use the demo credentials below or click One-Click Demo Sign In.')" style="color: var(--primary-green); text-decoration: none; font-size: 12.5px;">Forgot password?</a>
+                </div>
+
+                <p id="vendorLoginError" class="rating-error-message" style="display: none; margin-bottom: 16px;">
+                    Invalid credentials. Please enter valid vendor details or use Demo Sign In.
+                </p>
+
+                <button type="submit" class="login-submit-btn" id="loginBtn">
+                    <span>Sign In to Vendor Dashboard</span>
+                </button>
+            </form>
+
+            <!-- Quick Demo Login Helper for Evaluator/Faculty -->
+            <div class="demo-creds-box">
+                <div class="demo-creds-title">
+                    <span>💡</span> Demonstration Credentials
+                </div>
+                <div class="demo-creds-details">
+                    Email: <strong>vendor@greencafe.com</strong><br>
+                    Password: <strong>password123</strong>
+                </div>
+                <button type="button" class="demo-oneclick-btn" onclick="quickDemoLogin()">
+                    ⚡ One-Click Demo Sign In (Green Café)
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ======================================================================
+         SCREEN 2: AUTHENTICATED VENDOR DASHBOARD (Work 2 Dashboard)
+         ====================================================================== -->
+    <div id="vendorDashboardView" class="vendor-dashboard-view">
+
+        <!-- Station Summary & Action Bar with Real-Time Venue Picture -->
+        <div class="vendor-header-bar">
+            <div class="vendor-station-with-photo">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=200&q=80" 
+                     alt="Green Café Station A2" 
+                     class="vendor-cafe-thumb-img">
+                <div class="vendor-station-summary">
+                    <div class="breadcrumb-tag">STATION DASHBOARD / OVERVIEW</div>
+                    <h2>Green Café • Station A2</h2>
+                    <p><span class="pulse-dot"></span> <strong>Hub Online:</strong> Real-time customer ratings, 65W GaN charging telemetry, and verified reviews.</p>
+                </div>
+            </div>
+
+            <div class="vendor-header-actions">
+                <button type="button" class="vendor-signout-btn" onclick="resetDemoData()" title="Reset back to initial sample reviews" style="color: var(--text-muted);">
+                    <span>↺</span> Reset Demo Data
+                </button>
+                <button type="button" class="vendor-signout-btn" onclick="vendorSignOut()">
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Executive KPI Grid -->
+        <div class="vendor-kpi-grid">
+            <div class="vendor-kpi-card interactive-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Overall Rating</span>
+                    <span class="kpi-pill positive">Top Rated</span>
+                </div>
+                <strong id="dashOverallRating">4.6 ⭐</strong>
+
+                <!-- 5-Segment Device Battery Charge Gauge (Dark Red -> Red -> Orange -> Yellow -> Green) -->
+                <div class="location-battery-meter mini" style="align-items: flex-start; margin: 8px 0 10px;" title="Average Rating: 4.6 (92% Full Charge)">
+                    <div class="battery-meter-casing">
+                        <div class="battery-meter-blocks" id="dashBatteryBlocks">
+                            <div class="meter-block block-dark-red active" title="1★: Low (Dark Red)"></div>
+                            <div class="meter-block block-red active" title="2★: Poor (Red)"></div>
+                            <div class="meter-block block-orange active" title="3★: Fair (Orange)"></div>
+                            <div class="meter-block block-yellow active" title="4★: Good (Yellow)"></div>
+                            <div class="meter-block block-green partial" style="--block-fill: 60%;" title="5★: Full Charge (Green)">
+                                <div class="meter-block-fill"></div>
+                            </div>
+                        </div>
+                        <div class="battery-meter-terminal"></div>
+                    </div>
+                    <div class="battery-meter-label" style="margin-top: 6px;">
+                        <span class="meter-bolt">⚡</span>
+                        <span class="meter-text" id="dashBatteryText"><strong>92%</strong> Full Charge (4.6 / 5)</span>
+                    </div>
+                </div>
+
+                <span class="kpi-sub">Average across all verified sessions</span>
+            </div>
+
+            <div class="vendor-kpi-card interactive-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Total Reviews</span>
+                    <span class="kpi-pill">All Time</span>
+                </div>
+                <strong id="dashTotalReviews">128</strong>
+                <span class="kpi-sub">Customer feedback submissions</span>
+            </div>
+
+            <div class="vendor-kpi-card interactive-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Verified Sessions</span>
+                    <span class="kpi-pill positive">100% Verified</span>
+                </div>
+                <strong id="dashVerifiedReviews">128</strong>
+                <span class="kpi-sub">Tied to completed device charges</span>
+            </div>
+
+            <div class="vendor-kpi-card interactive-card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Satisfaction</span>
+                    <span class="kpi-pill positive">94% Positive</span>
+                </div>
+                <strong id="dashSatisfactionRate">94%</strong>
+                <span class="kpi-sub">Rated 4★ or 5★ stars</span>
+            </div>
+        </div>
+
+        <!-- Vendor Analytics: Rating Distribution & Service Strengths/Issues -->
+        <div class="vendor-analytics-grid">
+
+            <!-- 1–5 Star Rating Distribution Breakdown -->
+            <div class="vendor-analytics-card interactive-card">
+                <div class="analytics-card-header">
+                    <div>
+                        <h3>Rating Distribution</h3>
+                        <span>Breakdown of customer ratings (1–5 Stars)</span>
+                    </div>
+                    <span class="kpi-pill">5 Level Scale</span>
+                </div>
+
+                <div class="rating-breakdown dash-distribution">
+                    <div class="rating-row">
+                        <span class="star-label"><span class="breakdown-star star-c5">★</span> 5★</span>
+                        <div class="bar">
+                            <div class="bar-fill five" id="dashBarFive" style="width: 70%;"></div>
+                        </div>
+                        <span class="percent-label" id="dashPctFive">70%</span>
+                        <span class="count-label" id="dashCountFive">89</span>
+                    </div>
+
+                    <div class="rating-row">
+                        <span class="star-label"><span class="breakdown-star star-c4">★</span> 4★</span>
+                        <div class="bar">
+                            <div class="bar-fill four" id="dashBarFour" style="width: 23%;"></div>
+                        </div>
+                        <span class="percent-label" id="dashPctFour">23%</span>
+                        <span class="count-label" id="dashCountFour">30</span>
+                    </div>
+
+                    <div class="rating-row">
+                        <span class="star-label"><span class="breakdown-star star-c3">★</span> 3★</span>
+                        <div class="bar">
+                            <div class="bar-fill three" id="dashBarThree" style="width: 5%;"></div>
+                        </div>
+                        <span class="percent-label" id="dashPctThree">5%</span>
+                        <span class="count-label" id="dashCountThree">7</span>
+                    </div>
+
+                    <div class="rating-row">
+                        <span class="star-label"><span class="breakdown-star star-c2">★</span> 2★</span>
+                        <div class="bar">
+                            <div class="bar-fill two" id="dashBarTwo" style="width: 1%;"></div>
+                        </div>
+                        <span class="percent-label" id="dashPctTwo">1%</span>
+                        <span class="count-label" id="dashCountTwo">1</span>
+                    </div>
+
+                    <div class="rating-row">
+                        <span class="star-label"><span class="breakdown-star star-c1">★</span> 1★</span>
+                        <div class="bar">
+                            <div class="bar-fill one" id="dashBarOne" style="width: 1%;"></div>
+                        </div>
+                        <span class="percent-label" id="dashPctOne">1%</span>
+                        <span class="count-label" id="dashCountOne">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Strengths & Issues Metrics -->
+            <div class="vendor-analytics-card interactive-card">
+                <div class="analytics-card-header">
+                    <div>
+                        <h3>Service Strengths &amp; Issues</h3>
+                        <span>Tag frequency identified by customers</span>
+                    </div>
+                    <span class="kpi-pill">Key Drivers</span>
+                </div>
+
+                <div class="service-metrics-list">
+                    <div class="service-metric-item">
+                        <div class="metric-info">
+                            <div class="metric-title-group">
+                                <span class="metric-name">Fast Charging</span>
+                                <span class="metric-pill positive">Strength</span>
+                            </div>
+                            <span class="metric-count" id="metricFastCharging">94 sessions</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill strength" id="metricBarFast" style="width: 73%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="service-metric-item">
+                        <div class="metric-info">
+                            <div class="metric-title-group">
+                                <span class="metric-name">Easy to Carry / Plug</span>
+                                <span class="metric-pill positive">Strength</span>
+                            </div>
+                            <span class="metric-count" id="metricEasyToUse">86 sessions</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill strength" id="metricBarEasy" style="width: 67%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="service-metric-item">
+                        <div class="metric-info">
+                            <div class="metric-title-group">
+                                <span class="metric-name">Helpful Vendor</span>
+                                <span class="metric-pill positive">Strength</span>
+                            </div>
+                            <span class="metric-count" id="metricHelpfulVendor">58 sessions</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill strength" id="metricBarHelpful" style="width: 45%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="service-metric-item">
+                        <div class="metric-info">
+                            <div class="metric-title-group">
+                                <span class="metric-name">Clean Desk &amp; Hub</span>
+                                <span class="metric-pill positive">Strength</span>
+                            </div>
+                            <span class="metric-count" id="metricCleanLocation">72 sessions</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill strength" id="metricBarClean" style="width: 56%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="service-metric-item">
+                        <div class="metric-info">
+                            <div class="metric-title-group">
+                                <span class="metric-name">Charger Issue</span>
+                                <span class="metric-pill warning">Issue to Address</span>
+                            </div>
+                            <span class="metric-count" id="metricChargerIssue">4 sessions</span>
+                        </div>
+                        <div class="metric-bar-bg">
+                            <div class="metric-bar-fill issue" id="metricBarIssue" style="width: 3%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Customer Reviews Management Feed with Filters -->
+        <div class="vendor-reviews-card interactive-card">
+            <div class="vendor-reviews-header">
+                <div>
+                    <h3>Customer Reviews Feed</h3>
+                    <span class="reviews-tagline">Showing verified charging session feedback for Green Café</span>
+                </div>
+
+                <div class="filter-pills-group" id="reviewFilterGroup">
+                    <button type="button" class="filter-pill active" onclick="filterVendorReviews('all', this)">All Reviews (<span id="filterCountAll">128</span>)</button>
+                    <button type="button" class="filter-pill" onclick="filterVendorReviews('5', this)">5★ Only</button>
+                    <button type="button" class="filter-pill" onclick="filterVendorReviews('4', this)">4★ Only</button>
+                    <button type="button" class="filter-pill" onclick="filterVendorReviews('critical', this)">Critical (1–3★)</button>
+                </div>
+            </div>
+
+            <div class="vendor-reviews-list" id="vendorReviewsList">
+                <!-- Dynamically rendered from shared localStorage -->
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Check if vendor was already logged in this browser session
+document.addEventListener("DOMContentLoaded", function() {
+    checkVendorAuthSession();
+});
+</script>
+
+</body>
+</html>

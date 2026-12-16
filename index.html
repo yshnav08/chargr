@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chargr - Mobile &amp; Laptop Charging Completed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Quicksand:wght@600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Smooth 3.5-Second Opening Sequence (0.0s – 3.5s) -->
+<div class="opening-sequence-overlay" id="openingSequenceOverlay">
+    <button type="button" class="seq-skip-btn" onclick="skipOpeningSequence()" title="Skip intro">Skip ➔</button>
+    <div class="seq-stage-wrap">
+        <!-- Upward traveling electric current conduit channel (Bottom into Battery) -->
+        <div class="seq-current-channel" id="seqCurrentChannel">
+            <div class="seq-current-track"></div>
+            <!-- High-voltage current beam with traveling energy pulses -->
+            <div class="seq-current-beam" id="seqCurrentBeam">
+                <div class="current-surge-core"></div>
+                <div class="current-packet packet-1"></div>
+                <div class="current-packet packet-2"></div>
+                <div class="current-packet packet-3"></div>
+            </div>
+            <!-- Electric Entry Port Spark at bottom of Battery -->
+            <div class="seq-battery-port-spark" id="seqPortSpark"></div>
+        </div>
+
+        <!-- Central Battery Unit with Full-Charge Shockwave -->
+        <div class="seq-battery-casing" id="seqBatteryCasing">
+            <!-- Full charge radial shockwave ring -->
+            <div class="seq-battery-shockwave" id="seqBatteryShockwave"></div>
+
+            <div class="seq-battery-core">
+                <div class="seq-battery-fill" id="seqBatteryFill">
+                    <!-- Flowing current wavefront head -->
+                    <div class="seq-fill-energy-head"></div>
+                </div>
+            </div>
+            <div class="seq-battery-nub"></div>
+        </div>
+
+        <!-- Digital Percentage Counter & Voltage Speed Tag -->
+        <div class="seq-counter-wrap" id="seqCounterWrap">
+            <span class="seq-counter-num" id="seqCounterNum">0%</span>
+            <div class="seq-voltage-tag" id="seqVoltageTag">⚡ CONNECTING TO CHARGR HUB...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Matte Obsidian Ambient Layer -->
+<div class="live-bg-container" aria-hidden="true">
+    <div class="live-bg-mesh"></div>
+</div>
+
+<!-- ==========================================================================
+     OG CHARGR VIBRANT GREEN HERO (MATCHING https://www.enchargy.com SCREENSHOT 1)
+     WITH AMBIENT LIQUID MESH GRADIENT FLOW (Mint, Deep Forest Green, Soft Chartreuse)
+     ========================================================================== -->
+<div class="og-hero-wrapper">
+    <!-- Ambient Liquid Mesh Gradient Flow Layer (blur: 80px moving blobs) -->
+    <div class="hero-ambient-mesh" aria-hidden="true">
+        <div class="mesh-blob blob-mint blob-mint-1"></div>
+        <div class="mesh-blob blob-forest blob-forest-1"></div>
+        <div class="mesh-blob blob-chartreuse blob-chartreuse-1"></div>
+        <div class="mesh-blob blob-forest blob-forest-2"></div>
+        <div class="mesh-blob blob-mint blob-mint-2"></div>
+        <div class="mesh-blob blob-chartreuse blob-chartreuse-2"></div>
+        <div class="mesh-grain-overlay"></div>
+    </div>
+
+    <header class="og-header">
+        <a href="index.html" class="logo" title="chargr">
+            <!-- Official Chargr Logo matching exact 3D plug and typography -->
+            <img src="chargr-logo.svg" alt="chargr" class="chargr-logo-img" onerror="this.style.display='none'; document.getElementById('chargrInlineLogo').style.display='inline-flex';">
+            <div class="chargr-logo-badge" id="chargrInlineLogo" style="display: none;">
+                <svg class="chargr-logo-svg" viewBox="0 0 260 74" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="chargr logo">
+                    <rect width="260" height="74" rx="14" fill="#00d068" />
+                    <g class="charger-plug">
+                        <line x1="32" y1="23" x2="28" y2="10" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/>
+                        <line x1="45" y1="18" x2="41" y2="5" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/>
+                        <path d="M 19 30 L 38 19 L 62 29 L 43 40 Z" fill="#f8fafc"/>
+                        <path d="M 19 30 L 43 40 L 43 64 L 19 54 Z" fill="#d9e2ec"/>
+                        <path d="M 43 40 L 62 29 L 62 53 L 43 64 Z" fill="#ffffff"/>
+                        <polygon points="54,34.5 48.5,46.5 53,46.5 49.5,58 58,44.5 53.5,44.5" fill="#00d068"/>
+                    </g>
+                    <text x="76" y="53" fill="#ffffff" font-family="'Fredoka', 'Quicksand', -apple-system, sans-serif" font-weight="700" font-size="47" letter-spacing="-1.2">chargr</text>
+                </svg>
+            </div>
+        </a>
+
+        <!-- Frosted Center Navigation Capsule (exact match to Screenshot 1) -->
+        <nav class="og-nav-capsule" id="ogNavCapsule" aria-label="Main Navigation">
+            <div class="sliding-nav-pill" id="slidingNavPill" aria-hidden="true"></div>
+            <button type="button" class="og-nav-link" id="navLinkAbout" onclick="switchHubTab('about', event)">How it works</button>
+            <button type="button" class="og-nav-link" id="navLinkNearby" onclick="switchHubTab('nearby', event)">Locations</button>
+            <button type="button" class="og-nav-link" id="navLinkServices" onclick="switchHubTab('services', event)">Services</button>
+            <button type="button" class="og-nav-link" id="navLinkFeedback" onclick="openReviewModal()">Feedback</button>
+        </nav>
+
+        <div class="top-right">
+            <button type="button" class="og-top-cta" onclick="switchHubTab('nearby', event)" title="Find a charger near you">Find a charger ↗</button>
+            <!-- Verified Customer Profile (Customer-only, strictly no vendor portal links) -->
+            <div class="og-customer-pill" title="Signed in as Verified Customer">
+                <span class="og-customer-avatar">Ch</span>
+                <span class="og-customer-label">Verified ✓</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="og-hero-content container">
+        <div class="og-hero-grid">
+            <!-- Left Column: Bold Headline, Glanceable Session Complete HUD & Next Actions -->
+            <div class="og-hero-left">
+                <!-- Topline: Session Complete Paid badge + Txn Copy -->
+                <div class="session-hero-topline">
+                    <div class="og-session-badge">
+                        <span class="status-dot"></span>
+                        <span>SESSION COMPLETE • PAID</span>
+                    </div>
+                    <button type="button" class="og-copy-txn-btn" onclick="copyTxnId('CHG-TXN-9821-GC')" title="Copy Transaction ID">
+                        <span class="txn-code">TXN: CHG-TXN-9821</span>
+                        <span class="copy-pill">Copy 📋</span>
+                    </button>
+                </div>
+
+                <!-- Heavy Black Bold Headline from Screenshot 1 -->
+                <div class="og-headline-wrap">
+                    <h1 class="og-hero-headline">Power for a world<br>that never stops.</h1>
+                    <p class="og-hero-subhead">Find convenient phone &amp; laptop charging at local businesses around you.</p>
+                </div>
+
+                <!-- Short Glanceable Metric HUD in Signature Frosted White Card -->
+                <div class="hero-app-hud og-hud-card">
+                    <div class="hud-stat-cell">
+                        <span class="hud-stat-label">VENUE</span>
+                        <strong class="hud-stat-val">Green Café <span class="hud-sub">A2</span></strong>
+                    </div>
+                    <div class="hud-stat-cell highlight-green">
+                        <span class="hud-stat-label">BATTERY</span>
+                        <strong class="hud-stat-val">100% <span class="hud-sub">(68 Wh)</span></strong>
+                    </div>
+                    <div class="hud-stat-cell">
+                        <span class="hud-stat-label">TIME</span>
+                        <strong class="hud-stat-val">30 mins</strong>
+                    </div>
+                    <div class="hud-stat-cell highlight-green">
+                        <span class="hud-stat-label">AMOUNT</span>
+                        <strong class="hud-stat-val font-mono">₹10.00 <span class="hud-sub">(₹10/30m • ₹20/1h)</span></strong>
+                    </div>
+                    <div class="hud-stat-cell">
+                        <span class="hud-stat-label">SPEED</span>
+                        <strong class="hud-stat-val">65W PD</strong>
+                    </div>
+                    <div class="hud-stat-cell hud-action-cell">
+                        <button type="button" class="hud-charge-again-btn" onclick="chargeAgainAction(event)" title="Start another charging session">
+                            <span>⚡ Charge Again</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Option Navigation Section (EXPLORE NEXT ACTIONS - Tapping opens ONLY that section) -->
+                <div class="session-options-wrapper" id="sessionOptionsWrapper">
+                    <div class="options-prompt-row">
+                        <span class="options-prompt-pill og-prompt-pill">
+                            <span class="pulse-dot"></span>
+                            <span>EXPLORE NEXT ACTIONS</span>
+                        </span>
+                        <span class="options-prompt-hint og-prompt-hint">Tap any option below to view details</span>
+                    </div>
+
+                    <div class="session-nav-strip og-nav-strip" id="sessionNavStrip">
+                        <!-- Sliding Active Tab Pill (similar to Framer Motion's layoutId) -->
+                        <div class="sliding-active-pill" id="slidingActivePill" aria-hidden="true"></div>
+
+                        <button type="button" class="nav-strip-btn charge-again-btn og-btn-primary" onclick="chargeAgainAction(event)" title="Initiate a fresh charging session">
+                            <span class="tab-icon lightning-sparkle">⚡</span>
+                            <span class="tab-text">Charge Again</span>
+                        </button>
+                        <button type="button" class="nav-strip-tab og-tab" id="tabNearby" onclick="switchHubTab('nearby', event)" title="View nearby café hubs">
+                            <span class="tab-icon pin-icon">📍</span>
+                            <span class="tab-text">Nearby Chargr Points</span>
+                        </button>
+                        <button type="button" class="nav-strip-tab og-tab" id="tabAbout" onclick="switchHubTab('about', event)" title="How Chargr works">
+                            <span class="tab-icon energy-icon">⚡</span>
+                            <span class="tab-text">How It Works</span>
+                        </button>
+                        <button type="button" class="nav-strip-tab og-tab" id="tabServices" onclick="switchHubTab('services', event)" title="Explore device charging capabilities">
+                            <span class="tab-icon tool-icon">🛠️</span>
+                            <span class="tab-text">Services</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Visual Graphic matching Screenshot 1 (Desktop Phone & CHARGR ID Sticker) -->
+            <div class="og-hero-graphic" aria-hidden="true">
+                <div class="og-device-mockup">
+                    <div class="og-mockup-phone">
+                        <div class="og-phone-camera"></div>
+                        <div class="og-phone-body">
+                            <div class="og-apple-glyph"></div>
+                            <div class="og-qr-sticker">
+                                <div class="og-qr-circle">
+                                    <svg viewBox="0 0 80 80" width="68" height="68" fill="#000000">
+                                        <rect x="10" y="10" width="20" height="20" rx="4" fill="none" stroke="#000" stroke-width="4"/>
+                                        <rect x="16" y="16" width="8" height="8" rx="2" fill="#000"/>
+                                        <rect x="50" y="10" width="20" height="20" rx="4" fill="none" stroke="#000" stroke-width="4"/>
+                                        <rect x="56" y="16" width="8" height="8" rx="2" fill="#000"/>
+                                        <rect x="10" y="50" width="20" height="20" rx="4" fill="none" stroke="#000" stroke-width="4"/>
+                                        <rect x="16" y="56" width="8" height="8" rx="2" fill="#000"/>
+                                        <circle cx="50" cy="50" r="4" fill="#000"/>
+                                        <circle cx="62" cy="50" r="3" fill="#000"/>
+                                        <circle cx="50" cy="62" r="3" fill="#000"/>
+                                        <circle cx="62" cy="62" r="4" fill="#000"/>
+                                        <polygon points="40,30 36,40 41,40 38,50 46,38 41,38" fill="#00d068"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Frosted Badge matching Screenshot 1 -->
+                    <div class="og-floating-badge">
+                        <div class="badge-head">
+                            <span class="badge-dot"></span>
+                            <span class="badge-title">CHARGR ID</span>
+                        </div>
+                        <div class="badge-item">
+                            <span class="badge-icon">📶</span>
+                            <span>Tap</span>
+                        </div>
+                        <div class="badge-or">OR</div>
+                        <div class="badge-item">
+                            <span class="badge-icon">⛶</span>
+                            <span>Scan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     OG OBSIDIAN DARK BODY SECTION (MATCHING https://www.enchargy.com SCREENSHOT 2)
+     ========================================================================== -->
+<div class="og-dark-section">
+    <div class="container">
+
+        <!-- ======================================================================
+             SINGLE-ACTIVE CONTENT TABS (Hidden by default! Content appears ONLY when clicked)
+             ====================================================================== -->
+
+    <!-- TAB 1: NEARBY CHARGR POINTS (Hidden by Default) -->
+    <section id="nearbyPointsSection" class="hub-content-section">
+        <div class="section-title-row">
+            <div>
+                <div class="breadcrumb-tag">
+                    <span class="breadcrumb-pulse-dot"></span>
+                    <span>LIVE HUBS NEARBY</span>
+                </div>
+                <h2 class="animated-section-title">Nearby <span class="chargr-green-text">Chargr Points</span></h2>
+                <div class="heading-glow-bar"></div>
+                <!-- 1-Click Time-Saving Quick Filters (Zero Fluff, Instant Results) -->
+                <div class="nearby-quick-filters">
+                    <button type="button" class="quick-filter-pill active" onclick="applyQuickFilter('all', this)">All Hubs (6)</button>
+                    <button type="button" class="quick-filter-pill" onclick="applyQuickFilter('laptop', this)">💻 65W/100W Laptop</button>
+                    <button type="button" class="quick-filter-pill" onclick="applyQuickFilter('carryable', this)">🔋 Carryables</button>
+                    <button type="button" class="quick-filter-pill" onclick="applyQuickFilter('free', this)">🟢 4+ Ports Free</button>
+                </div>
+            </div>
+            <div class="section-right-tools">
+                <div class="nearby-search-box">
+                    <input type="text" id="nearbySearchInput" placeholder="Quick search café..." oninput="filterNearbyPoints(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <div class="nearby-points-grid" id="nearbyPointsGrid">
+            <!-- Nearby Point 1 with Fake Café Picture & Highlighted Stars -->
+            <div class="nearby-card interactive-card" data-laptop="true" data-carryable="true" data-free="4">
+                <div class="nearby-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" 
+                         alt="The Roasted Bean Café" 
+                         class="nearby-card-photo" 
+                         loading="lazy">
+                    <div class="nearby-photo-badges">
+                        <div class="photo-badge-left">
+                            <span class="hub-availability-pill available">4 Hubs Free</span>
+                            <span class="photo-rating-badge"><span class="star-gold">★</span> 4.8</span>
+                        </div>
+                        <span class="nearby-distance-tag">0.3 km • 4 min walk</span>
+                    </div>
+                </div>
+                <div class="nearby-card-body">
+                    <div class="nearby-card-top">
+                        <div>
+                            <h3>The Roasted Bean Café</h3>
+                            <span class="nearby-address">24 Linking Road, Bandra West</span>
+                        </div>
+                    </div>
+                    <div class="realtime-open-row">
+                        <span class="realtime-open-tag"><span class="pulse-dot"></span> Open Now • Closes 11:30 PM</span>
+                        <div class="live-ports-meter" title="Live Port Telemetry: 4 Free, 2 In Use">
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-count">4/6 Free</span>
+                        </div>
+                    </div>
+                    <div class="nearby-specs-row">
+                        <span class="nearby-spec-item">⚡ 65W Laptop PD</span>
+                        <span class="nearby-spec-item">📱 Type-C &amp; Lightning</span>
+                        <span class="nearby-spec-item">☕ Outdoor Seating</span>
+                    </div>
+                    <div class="nearby-card-footer">
+                        <div class="nearby-rating-chip" title="Rated 4.8 out of 5 stars by 98 verified users">
+                            <span class="highlighted-stars-group">★★★★★</span>
+                            <strong class="rating-score-val">4.8</strong>
+                            <span class="rating-reviews-count">(98 verified)</span>
+                        </div>
+                        <div class="nearby-footer-actions">
+                            <button type="button" class="nearby-reserve-btn" onclick="reserveNearbyHub(this, 'The Roasted Bean Café')">Reserve Hub ⚡</button>
+                            <button type="button" class="nearby-action-btn" onclick="openDirections('The Roasted Bean Café')">Directions ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Point 2 with Fake Café Picture & Highlighted Stars -->
+            <div class="nearby-card interactive-card" data-laptop="false" data-carryable="true" data-free="6">
+                <div class="nearby-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" 
+                         alt="Brew &amp; Co. Artisanal Coffee" 
+                         class="nearby-card-photo" 
+                         loading="lazy">
+                    <div class="nearby-photo-badges">
+                        <div class="photo-badge-left">
+                            <span class="hub-availability-pill available">6 Hubs Free</span>
+                            <span class="photo-rating-badge"><span class="star-gold">★</span> 4.7</span>
+                        </div>
+                        <span class="nearby-distance-tag">0.7 km • 8 min walk</span>
+                    </div>
+                </div>
+                <div class="nearby-card-body">
+                    <div class="nearby-card-top">
+                        <div>
+                            <h3>Brew &amp; Co. Artisanal Coffee</h3>
+                            <span class="nearby-address">Plot 12, Hill Road, Near Metro</span>
+                        </div>
+                    </div>
+                    <div class="realtime-open-row">
+                        <span class="realtime-open-tag"><span class="pulse-dot"></span> Open Now • Closes 10:00 PM</span>
+                        <div class="live-ports-meter" title="Live Port Telemetry: 6 Free, 2 In Use">
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-count">6/8 Free</span>
+                        </div>
+                    </div>
+                    <div class="nearby-specs-row">
+                        <span class="nearby-spec-item">⚡ Carryable Power Packs</span>
+                        <span class="nearby-spec-item">💻 Work Desks</span>
+                        <span class="nearby-spec-item">📶 Fast Wi-Fi</span>
+                    </div>
+                    <div class="nearby-card-footer">
+                        <div class="nearby-rating-chip" title="Rated 4.7 out of 5 stars by 142 verified users">
+                            <span class="highlighted-stars-group">★★★★★</span>
+                            <strong class="rating-score-val">4.7</strong>
+                            <span class="rating-reviews-count">(142 verified)</span>
+                        </div>
+                        <div class="nearby-footer-actions">
+                            <button type="button" class="nearby-reserve-btn" onclick="reserveNearbyHub(this, 'Brew & Co. Artisanal Coffee')">Reserve Hub ⚡</button>
+                            <button type="button" class="nearby-action-btn" onclick="openDirections('Brew & Co. Artisanal Coffee')">Directions ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Point 3 with Fake Café Picture & Highlighted Stars -->
+            <div class="nearby-card interactive-card" data-laptop="true" data-carryable="true" data-free="8">
+                <div class="nearby-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" 
+                         alt="Urban Cowork Lounge &amp; Café" 
+                         class="nearby-card-photo" 
+                         loading="lazy">
+                    <div class="nearby-photo-badges">
+                        <div class="photo-badge-left">
+                            <span class="hub-availability-pill available">8 Hubs Free</span>
+                            <span class="photo-rating-badge"><span class="star-gold">★</span> 4.9</span>
+                        </div>
+                        <span class="nearby-distance-tag">1.2 km • 14 min walk</span>
+                    </div>
+                </div>
+                <div class="nearby-card-body">
+                    <div class="nearby-card-top">
+                        <div>
+                            <h3>Urban Cowork Lounge &amp; Café</h3>
+                            <span class="nearby-address">Level 2, City Commerce Center</span>
+                        </div>
+                    </div>
+                    <div class="realtime-open-row">
+                        <span class="realtime-open-tag"><span class="pulse-dot"></span> Open 24/7 • Fiber Internet</span>
+                        <div class="live-ports-meter" title="Live Port Telemetry: 8 Free, 2 In Use">
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-count">8/10 Free</span>
+                        </div>
+                    </div>
+                    <div class="nearby-specs-row">
+                        <span class="nearby-spec-item">⚡ 100W Ultra Fast PD</span>
+                        <span class="nearby-spec-item">🎧 Quiet Zone</span>
+                        <span class="nearby-spec-item">🔌 Multi-Device Ports</span>
+                    </div>
+                    <div class="nearby-card-footer">
+                        <div class="nearby-rating-chip" title="Rated 4.9 out of 5 stars by 210 verified users">
+                            <span class="highlighted-stars-group">★★★★★</span>
+                            <strong class="rating-score-val">4.9</strong>
+                            <span class="rating-reviews-count">(210 verified)</span>
+                        </div>
+                        <div class="nearby-footer-actions">
+                            <button type="button" class="nearby-reserve-btn" onclick="reserveNearbyHub(this, 'Urban Cowork Lounge & Café')">Reserve Hub ⚡</button>
+                            <button type="button" class="nearby-action-btn" onclick="openDirections('Urban Cowork Lounge & Café')">Directions ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Point 4 with Fake Café Picture & Highlighted Stars -->
+            <div class="nearby-card interactive-card" data-laptop="false" data-carryable="true" data-free="2">
+                <div class="nearby-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=800&q=80" 
+                         alt="Metro Concourse Express Café" 
+                         class="nearby-card-photo" 
+                         loading="lazy">
+                    <div class="nearby-photo-badges">
+                        <div class="photo-badge-left">
+                            <span class="hub-availability-pill low">2 Hubs Free</span>
+                            <span class="photo-rating-badge"><span class="star-gold">★</span> 4.5</span>
+                        </div>
+                        <span class="nearby-distance-tag">1.8 km • 5 min drive</span>
+                    </div>
+                </div>
+                <div class="nearby-card-body">
+                    <div class="nearby-card-top">
+                        <div>
+                            <h3>Metro Concourse Express Café</h3>
+                            <span class="nearby-address">Transit Terminal 1, Gate 3</span>
+                        </div>
+                    </div>
+                    <div class="realtime-open-row">
+                        <span class="realtime-open-tag"><span class="pulse-dot"></span> Open Now • Closes Midnight</span>
+                        <div class="live-ports-meter" title="Live Port Telemetry: 2 Free, 2 In Use (High Demand)">
+                            <span class="port-dot low"></span>
+                            <span class="port-dot low"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-count">2/4 Free</span>
+                        </div>
+                    </div>
+                    <div class="nearby-specs-row">
+                        <span class="nearby-spec-item">⚡ Rapid 30-min Charge</span>
+                        <span class="nearby-spec-item">📱 Phone / Tablet Hub</span>
+                        <span class="nearby-spec-item">🥪 Grab &amp; Go</span>
+                    </div>
+                    <div class="nearby-card-footer">
+                        <div class="nearby-rating-chip" title="Rated 4.5 out of 5 stars by 86 verified users">
+                            <span class="highlighted-stars-group">★★★★★</span>
+                            <strong class="rating-score-val">4.5</strong>
+                            <span class="rating-reviews-count">(86 verified)</span>
+                        </div>
+                        <div class="nearby-footer-actions">
+                            <button type="button" class="nearby-reserve-btn" onclick="reserveNearbyHub(this, 'Metro Concourse Express Café')">Reserve Hub ⚡</button>
+                            <button type="button" class="nearby-action-btn" onclick="openDirections('Metro Concourse Express Café')">Directions ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Point 5 with Fake Café Picture & Highlighted Stars -->
+            <div class="nearby-card interactive-card" data-laptop="true" data-carryable="false" data-free="5">
+                <div class="nearby-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80" 
+                         alt="The Daily Roast &amp; Bistro" 
+                         class="nearby-card-photo" 
+                         loading="lazy">
+                    <div class="nearby-photo-badges">
+                        <div class="photo-badge-left">
+                            <span class="hub-availability-pill available">5 Hubs Free</span>
+                            <span class="photo-rating-badge"><span class="star-gold">★</span> 4.8</span>
+                        </div>
+                        <span class="nearby-distance-tag">2.1 km • 7 min drive</span>
+                    </div>
+                </div>
+                <div class="nearby-card-body">
+                    <div class="nearby-card-top">
+                        <div>
+                            <h3>The Daily Roast &amp; Bistro</h3>
+                            <span class="nearby-address">Pali Hill Promenade, Bandra</span>
+                        </div>
+                    </div>
+                    <div class="realtime-open-row">
+                        <span class="realtime-open-tag"><span class="pulse-dot"></span> Open Now • Closes 11:00 PM</span>
+                        <div class="live-ports-meter" title="Live Port Telemetry: 5 Free, 1 In Use">
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-count">5/6 Free</span>
+                        </div>
+                    </div>
+                    <div class="nearby-specs-row">
+                        <span class="nearby-spec-item">⚡ 65W Table Docks</span>
+                        <span class="nearby-spec-item">🥐 Bakery &amp; Coffee</span>
+                        <span class="nearby-spec-item">🌿 Patio Charging</span>
+                    </div>
+                    <div class="nearby-card-footer">
+                        <div class="nearby-rating-chip" title="Rated 4.8 out of 5 stars by 118 verified users">
+                            <span class="highlighted-stars-group">★★★★★</span>
+                            <strong class="rating-score-val">4.8</strong>
+                            <span class="rating-reviews-count">(118 verified)</span>
+                        </div>
+                        <div class="nearby-footer-actions">
+                            <button type="button" class="nearby-reserve-btn" onclick="reserveNearbyHub(this, 'The Daily Roast & Bistro')">Reserve Hub ⚡</button>
+                            <button type="button" class="nearby-action-btn" onclick="openDirections('The Daily Roast & Bistro')">Directions ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Point 6 with Fake Café Picture & Highlighted Stars -->
+            <div class="nearby-card interactive-card" data-laptop="true" data-carryable="true" data-free="3">
+                <div class="nearby-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=800&q=80" 
+                         alt="Artisan Chai &amp; Co-Work Café" 
+                         class="nearby-card-photo" 
+                         loading="lazy">
+                    <div class="nearby-photo-badges">
+                        <div class="photo-badge-left">
+                            <span class="hub-availability-pill available">3 Hubs Free</span>
+                            <span class="photo-rating-badge"><span class="star-gold">★</span> 4.6</span>
+                        </div>
+                        <span class="nearby-distance-tag">2.4 km • 8 min drive</span>
+                    </div>
+                </div>
+                <div class="nearby-card-body">
+                    <div class="nearby-card-top">
+                        <div>
+                            <h3>Artisan Chai &amp; Co-Work Café</h3>
+                            <span class="nearby-address">18th Road, Khar West</span>
+                        </div>
+                    </div>
+                    <div class="realtime-open-row">
+                        <span class="realtime-open-tag"><span class="pulse-dot"></span> Open Now • Closes 10:30 PM</span>
+                        <div class="live-ports-meter" title="Live Port Telemetry: 3 Free, 1 In Use">
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot free"></span>
+                            <span class="port-dot occupied"></span>
+                            <span class="port-count">3/4 Free</span>
+                        </div>
+                    </div>
+                    <div class="nearby-specs-row">
+                        <span class="nearby-spec-item">⚡ Carryable Power Packs</span>
+                        <span class="nearby-spec-item">☕ Masala Chai Bar</span>
+                        <span class="nearby-spec-item">🛋️ Lounge Couches</span>
+                    </div>
+                    <div class="nearby-card-footer">
+                        <div class="nearby-rating-chip" title="Rated 4.6 out of 5 stars by 94 verified users">
+                            <span class="highlighted-stars-group">★★★★★</span>
+                            <strong class="rating-score-val">4.6</strong>
+                            <span class="rating-reviews-count">(94 verified)</span>
+                        </div>
+                        <div class="nearby-footer-actions">
+                            <button type="button" class="nearby-reserve-btn" onclick="reserveNearbyHub(this, 'Artisan Chai & Co-Work Café')">Reserve Hub ⚡</button>
+                            <button type="button" class="nearby-action-btn" onclick="openDirections('Artisan Chai & Co-Work Café')">Directions ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: HOW IT WORKS (SCREENSHOT 2 DUAL-TONE CHARGR ID & STEPS) -->
+    <section id="aboutChargrSection" class="hub-content-section">
+        <div class="og-id-banner">
+            <div class="og-id-left">
+                <span class="og-kicker">CHARGR ID</span>
+                <h2 class="og-split-title">
+                    <span class="text-white">Your phone can die.</span><br>
+                    <span class="text-chargr-green">Your access doesn't.</span>
+                </h2>
+                <p class="og-id-desc">
+                    A simple NFC/QR sticker linked to your CHARGR account. When your phone runs out of battery, authorized partner staff can scan or tap your sticker to help you access a charging session.
+                </p>
+
+                <div class="og-steps-list" id="ogStepsList">
+                    <!-- Sliding Step Pill Indicator (Framer Motion layoutId style) -->
+                    <div class="sliding-step-pill" id="slidingStepPill" aria-hidden="true"></div>
+
+                    <div class="og-step-item active" onclick="selectStepItem(this, 1)">
+                        <span class="og-step-index">01</span>
+                        <div class="og-step-content">
+                            <strong>Stick</strong>
+                            <p>Attach your CHARGR ID to your phone or phone case.</p>
+                        </div>
+                    </div>
+                    <div class="og-step-item" onclick="selectStepItem(this, 2)">
+                        <span class="og-step-index">02</span>
+                        <div class="og-step-content">
+                            <strong>Tap or Scan</strong>
+                            <p>An authorized CHARGR partner scans the QR code or reads the NFC sticker using a compatible device.</p>
+                        </div>
+                    </div>
+                    <div class="og-step-item" onclick="selectStepItem(this, 3)">
+                        <span class="og-step-index">03</span>
+                        <div class="og-step-content">
+                            <strong>Charge &amp; Go</strong>
+                            <p>High-speed PD turbo power for laptops &amp; phones at ₹10 for 30m • ₹20 for 1 hr. Zero deposit needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="og-id-right">
+                <div class="og-sticker-card">
+                    <div class="sticker-circle-display">
+                        <svg viewBox="0 0 80 80" width="105" height="105" fill="#000000">
+                            <rect x="8" y="8" width="22" height="22" rx="4" fill="none" stroke="#000" stroke-width="4.5"/>
+                            <rect x="15" y="15" width="8" height="8" rx="2" fill="#000"/>
+                            <rect x="50" y="8" width="22" height="22" rx="4" fill="none" stroke="#000" stroke-width="4.5"/>
+                            <rect x="57" y="15" width="8" height="8" rx="2" fill="#000"/>
+                            <rect x="8" y="50" width="22" height="22" rx="4" fill="none" stroke="#000" stroke-width="4.5"/>
+                            <rect x="15" y="57" width="8" height="8" rx="2" fill="#000"/>
+                            <circle cx="50" cy="50" r="5" fill="#000"/>
+                            <circle cx="65" cy="50" r="4" fill="#000"/>
+                            <circle cx="50" cy="65" r="4" fill="#000"/>
+                            <circle cx="65" cy="65" r="5" fill="#000"/>
+                            <polygon points="40,28 35,40 41,40 37,52 47,38 41,38" fill="#00d068"/>
+                        </svg>
+                    </div>
+                    <div class="sticker-bottom-pill">NFC + QR</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glanceable Compatibility Strip & Live Network HUD -->
+        <div class="compat-network-strip interactive-card">
+            <div class="compat-col">
+                <span class="compat-header-label">DEVICE COMPATIBILITY</span>
+                <div class="compat-pills-wrap">
+                    <span class="compat-pill">💻 MacBooks &amp; Laptops (Type-C PD)</span>
+                    <span class="compat-pill">📱 iPhone 11–16 &amp; iPads</span>
+                    <span class="compat-pill">🤖 Android Fast Charging</span>
+                    <span class="compat-pill">🔋 Carryable Multi-Hubs</span>
+                </div>
+            </div>
+            <div class="network-stats-col">
+                <div class="mini-kpi">
+                    <strong>500+</strong>
+                    <span>Partner Cafés</span>
+                </div>
+                <div class="mini-kpi">
+                    <strong>100W</strong>
+                    <span>Max GaN Speed</span>
+                </div>
+                <div class="mini-kpi">
+                    <strong>₹10 / ₹20</strong>
+                    <span>30m / 1h Rates</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: SERVICES (Short, Interactive & Customer-Facing) -->
+    <section id="servicesSection" class="hub-content-section">
+        <div class="section-title-row">
+            <div>
+                <div class="breadcrumb-tag">
+                    <span class="breadcrumb-pulse-dot"></span>
+                    <span>CHARGING SERVICES</span>
+                </div>
+                <h2 class="animated-section-title">Chargr <span class="chargr-green-text">Services</span></h2>
+                <div class="heading-glow-bar"></div>
+            </div>
+            <span class="section-status-chip">⚡ 65W &amp; 100W GaN</span>
+        </div>
+
+        <div class="services-grid services-grid-short">
+            <!-- Service 1 -->
+            <div class="service-box interactive-card service-box-short">
+                <div class="service-box-header">
+                    <div class="service-icon-wrap">💻</div>
+                    <span class="service-speed-badge">100W PD</span>
+                </div>
+                <h3>Laptop Fast Charge</h3>
+                <p>65W–100W GaN Type-C fast charging for MacBooks and laptops.</p>
+                <div class="service-footer-action-row">
+                    <div class="service-mini-tags">
+                        <span class="service-tag">⚡ 100W GaN</span>
+                        <span class="service-tag">🔌 USB-C PD</span>
+                    </div>
+                    <button type="button" class="service-action-pill" onclick="locateServiceHubs('laptop')">View Hubs ➔</button>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-box interactive-card service-box-short">
+                <div class="service-box-header">
+                    <div class="service-icon-wrap">📱</div>
+                    <span class="service-speed-badge">Carryable</span>
+                </div>
+                <h3>Carryable Power Packs</h3>
+                <p>Pocket-size 10,000 mAh hubs to charge anywhere in the venue.</p>
+                <div class="service-footer-action-row">
+                    <div class="service-mini-tags">
+                        <span class="service-tag">🔋 10,000 mAh</span>
+                        <span class="service-tag">⚡ 3-in-1</span>
+                    </div>
+                    <button type="button" class="service-action-pill" onclick="locateServiceHubs('carryable')">View Hubs ➔</button>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-box interactive-card service-box-short">
+                <div class="service-box-header">
+                    <div class="service-icon-wrap">☕</div>
+                    <span class="service-speed-badge">Tabletop</span>
+                </div>
+                <h3>Tabletop Docks</h3>
+                <p>Low-profile multi-port power docks embedded at café desks.</p>
+                <div class="service-footer-action-row">
+                    <div class="service-mini-tags">
+                        <span class="service-tag">🛡️ Surge Guard</span>
+                        <span class="service-tag">⚡ Multi-Port</span>
+                    </div>
+                    <button type="button" class="service-action-pill" onclick="locateServiceHubs('all')">View Hubs ➔</button>
+                </div>
+            </div>
+
+            <!-- Service 4 (Customer-Centric Universal Cables) -->
+            <div class="service-box interactive-card service-box-short">
+                <div class="service-box-header">
+                    <div class="service-icon-wrap">🔌</div>
+                    <span class="service-speed-badge">Universal</span>
+                </div>
+                <h3>Universal Fast Cables</h3>
+                <p>Braided high-current Type-C, Lightning &amp; Micro-USB cables at every dock.</p>
+                <div class="service-footer-action-row">
+                    <div class="service-mini-tags">
+                        <span class="service-tag">🛡️ MFi Certified</span>
+                        <span class="service-tag">⚡ 100W Rated</span>
+                    </div>
+                    <button type="button" class="service-action-pill" onclick="locateServiceHubs('all')">View Hubs ➔</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+</div>
+
+<!-- ==========================================================================
+     WORK 1: CUSTOMER REVIEW POPUP MODAL (Appears smoothly after charging is done)
+     ========================================================================== -->
+<div class="modal-backdrop hidden" id="reviewModalBackdrop" onclick="handleBackdropClick(event)">
+
+    <!-- Customer Review Popup Modal Dialog -->
+    <div class="modal-dialog interactive-card matte-popup" id="reviewModalDialog" role="dialog" aria-modal="true" aria-labelledby="modalPopupTitle">
+
+        <div class="modal-header">
+            <div class="modal-title-group">
+                <span class="modal-vendor-label">⚡ CHARGING COMPLETE</span>
+                <h3 id="modalPopupTitle">Rate your <span class="chargr-green-text">experience</span></h3>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="closeReviewModal()" aria-label="Close review popup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- Interactive Form View -->
+            <form id="popupReviewForm" onsubmit="handlePopupReviewSubmit(event)">
+
+                <div class="modal-session-strip">
+                    <div class="modal-cafe-brand">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=160&q=80" 
+                             alt="Green Café Table Dock" 
+                             class="modal-cafe-thumb-img">
+                        <div class="modal-cafe-meta">
+                            <div class="modal-station-name">📍 <strong>Green Café</strong> • Table A2 Indoor Hub</div>
+                            <span class="modal-telemetry-tag"><span class="realtime-pulse-dot"></span> Live Telemetry: 100% Full Charge (68 Wh • 30m)</span>
+                        </div>
+                    </div>
+                    <span class="verified-pill">✓ CHG-9821 Verified</span>
+                </div>
+
+                <!-- OVERALL RATING with Stars AND Side Battery -->
+                <div class="popup-rating-group">
+                    <label class="group-label">OVERALL RATING</label>
+                    <div class="stars-with-battery-row">
+                        <!-- Clean Stars -->
+                        <div class="clean-stars" id="popupStarContainer" role="radiogroup" aria-label="1 to 5 star rating">
+                            <button type="button" class="clean-star-btn" data-value="1" onclick="rateInPopup(1)" onmouseenter="hoverInPopup(1)" onmouseleave="resetHoverInPopup()" aria-label="1 star">★</button>
+                            <button type="button" class="clean-star-btn" data-value="2" onclick="rateInPopup(2)" onmouseenter="hoverInPopup(2)" onmouseleave="resetHoverInPopup()" aria-label="2 stars">★</button>
+                            <button type="button" class="clean-star-btn" data-value="3" onclick="rateInPopup(3)" onmouseenter="hoverInPopup(3)" onmouseleave="resetHoverInPopup()" aria-label="3 stars">★</button>
+                            <button type="button" class="clean-star-btn" data-value="4" onclick="rateInPopup(4)" onmouseenter="hoverInPopup(4)" onmouseleave="resetHoverInPopup()" aria-label="4 stars">★</button>
+                            <button type="button" class="clean-star-btn" data-value="5" onclick="rateInPopup(5)" onmouseenter="hoverInPopup(5)" onmouseleave="resetHoverInPopup()" aria-label="5 stars">★</button>
+                        </div>
+
+                        <!-- Side Battery Unit (Clean, No Conduit!) -->
+                        <div class="side-battery-unit" id="popupSideBattery" title="Real-time battery charge indicator">
+                            <div class="side-battery-casing">
+                                <div class="side-battery-fill" id="popupBatteryFill"></div>
+                                <div class="side-battery-nub"></div>
+                            </div>
+                            <div class="side-battery-meta">
+                                <span class="side-battery-pct" id="popupBatteryPct">0%</span>
+                                <span class="side-battery-wattage" id="popupBatteryWattage">STANDBY</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rating-sub-row">
+                        <span class="clean-rating-label" id="popupRatingLabel">Select rating</span>
+                    </div>
+                    <div class="clean-rating-error" id="popupRatingError" style="display: none;">Please select a star rating before submitting.</div>
+                </div>
+
+                <!-- WHAT STOOD OUT? -->
+                <div class="feedback-tags-group">
+                    <label class="group-label">WHAT STOOD OUT?</label>
+                    <div class="tags-chips-wrap" id="popupFeedbackTags">
+                        <button type="button" class="tag-chip-btn selected" onclick="toggleTagChip(this)" data-tag="Fast charging">
+                            <span class="chip-check">✓</span> Fast charging
+                        </button>
+                        <button type="button" class="tag-chip-btn selected" onclick="toggleTagChip(this)" data-tag="Easy to carry / plug">
+                            <span class="chip-check">✓</span> Easy to carry / plug
+                        </button>
+                        <button type="button" class="tag-chip-btn" onclick="toggleTagChip(this)" data-tag="Helpful vendor">
+                            <span class="chip-check">✓</span> Helpful vendor
+                        </button>
+                        <button type="button" class="tag-chip-btn" onclick="toggleTagChip(this)" data-tag="Clean desk &amp; hub">
+                            <span class="chip-check">✓</span> Clean desk &amp; hub
+                        </button>
+                        <button type="button" class="tag-chip-btn" onclick="toggleTagChip(this)" data-tag="All cables available">
+                            <span class="chip-check">✓</span> All cables available
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL COMMENTS (OPTIONAL) -->
+                <div class="feedback-note-group">
+                    <label class="group-label">ADDITIONAL COMMENTS (OPTIONAL)</label>
+                    <textarea class="clean-textarea" id="popupCommentInput" rows="3" maxlength="300" placeholder="Share feedback about charging speed, cables, or café desk setup..." oninput="updatePopupCharCount(this)"></textarea>
+                    <div class="char-count-row">
+                        <span id="popupCharCount">0 / 300</span>
+                    </div>
+                </div>
+
+                <!-- Action Button: Submit feedback ↗ -->
+                <button type="submit" class="submit-feedback-btn" id="popupSubmitBtn">
+                    <span>Submit feedback</span>
+                    <span class="diagonal-arrow">↗</span>
+                </button>
+            </form>
+
+            <!-- Success State inside popup (brief flash before closing) -->
+            <div id="popupSuccessState" class="card-success-state" style="display: none;">
+                <div class="success-icon-badge">✓</div>
+                <h3>Feedback Submitted!</h3>
+                <p class="success-sub">Thank you for helping Green Café maintain top charging standards.</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Automatically play the smooth 3.5-second opening sequence on page load
+document.addEventListener("DOMContentLoaded", function() {
+    initOpeningSequence();
+});
+</script>
+
+</body>
+</html>
